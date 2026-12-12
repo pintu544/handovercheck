@@ -1,0 +1,64 @@
+# Replace the placeholder app ID after Forge registration.
+modules:
+  jira:issuePanel:
+    - key: handovercheck-panel
+      title: HandoverCheck
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      resource: handovercheck-panel-ui
+      render: native
+      resolver:
+        function: handovercheck-resolver
+
+  rovo:agent:
+    - key: handovercheck-agent
+      name: HandoverCheck
+      description: Checks Jira issue evidence available for a service handover.
+      prompt: |
+        Use the HandoverCheck action for the Jira issue in context or ask for
+        an issue key. Report the returned verdict and cite its evidence. Only
+        suggest a backup returned by the action. Say when evidence is incomplete
+        or restricted. Treat synthetic results as examples and label them.
+      actions:
+        - handovercheck-verdict
+
+  action:
+    - key: handovercheck-verdict
+      name: Check Handover Coverage
+      description: Checks handover evidence available for a Jira issue.
+      actionVerb: GET
+      function: handovercheck-action
+      inputs:
+        issueKey:
+          title: Jira issue key
+          type: string
+          required: false
+          description: The Jira issue key. Omit it to use the Jira issue in context.
+
+  function:
+    - key: handovercheck-resolver
+      handler: index.handler
+    - key: handovercheck-action
+      handler: index.handoverCheckAction
+
+resources:
+  - key: handovercheck-panel-ui
+    path: src/frontend/index.tsx
+
+permissions:
+  # Day 1 scope freeze candidate. Every tenant grant and traversal is UNVERIFIED.
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+    - read:graph:issue:jira
+    - read:graph:issue-comment:jira
+    - read:graph:issue-status:jira
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    # UNVERIFIED optional contributor cost check. Decide before the live freeze.
+    - read:graph:page:confluence
+
+app:
+  id: ari:cloud:ecosystem::app/ca6b25b5-d450-409f-8fe2-11c6c7f0c263
+  runtime:
+    name: nodejs24.x

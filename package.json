@@ -1,0 +1,20 @@
+{
+  "name": "handovercheck-probe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "vitest run --maxWorkers=1",
+    "typecheck": "tsc --noEmit --strict --target es2022 --module preserve --skipLibCheck --jsx react-jsx src/*.ts src/frontend/*.tsx *.test.ts"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vitest": "4.1.8"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "18"
+  }
+}
