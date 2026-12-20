@@ -1,6 +1,6 @@
 # HandoverCheck
 
-**Live demo:** https://devpost.com/software/handovercheck · **Demo video:** https://youtu.be/tROSL8aDiQY
+**Submission:** https://devpost.com/software/handovercheck · **Demo video:** https://youtu.be/tROSL8aDiQY
 
 **Can this work be handed over safely — and who is the evidence-backed backup?**
 
