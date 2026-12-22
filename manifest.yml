@@ -1,4 +1,5 @@
-# Replace the placeholder app ID after Forge registration.
+# HandoverCheck Forge app (registered app ID below; deployed v2.1.0,
+# development + production).
 modules:
   jira:issuePanel:
     - key: handovercheck-panel
@@ -45,7 +46,7 @@ resources:
     path: src/frontend/index.tsx
 
 permissions:
-  # Day 1 scope freeze candidate. Every tenant grant and traversal is UNVERIFIED.
+  # Read scopes granted live on the demo site (12 Dec 2026).
   scopes:
     - read:jira-work
     - read:jira-user
@@ -55,7 +56,6 @@ permissions:
     - read:graph:issue-status:jira
     - read:graph:user:atlassian
     - read:graph:team:atlassian
-    # UNVERIFIED optional contributor cost check. Decide before the live freeze.
     - read:graph:page:confluence
 
 app:

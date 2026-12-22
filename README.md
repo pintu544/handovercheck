@@ -74,36 +74,41 @@ TWG-on/TWG-off comparison (`compareTwgBackup`) that only counts the graph as
 mattering when a TWG-cited evidence row changes the suggested backup. That
 comparison is covered by synthetic tests (see below).
 
-## Verified status (12 Dec 2026)
+## Verified status (updated 22 Dec 2026; live checks 12–16 Dec)
 
 **Live** — observed on the Forge demo site `one-atlas-exvb.atlassian.net`:
 
-- Deployed to the Forge development environment as **v2.0.0**;
-  `forge lint` clean.
+- Deployed as **v2.1.0** (development + production); `forge lint` clean.
 - Installed on the demo site (Jira + Confluence), installations up to date,
   all graph scopes granted.
 - Teamwork Graph query verified live: `atlassianUserInTeams` returned
   **20 teams** for the viewer on the demo site.
+- Rovo agent verified live in Ask Rovo on the demo site; the panel on
+  SECOPS-148 honestly shows UNKNOWN with incomplete evidence.
 
-**Synthetic** — deterministic fixtures in `verdict.test.ts` (all accounts,
-issues, and dates are synthetic, on `synthetic.example.invalid` URLs):
+**Synthetic** — deterministic fixtures in `verdict.test.ts` and
+`check.test.ts` (all accounts, issues, and dates are synthetic, on
+`synthetic.example.invalid` URLs):
 
 - COVERED, SINGLE_POINT, AT_RISK, and UNKNOWN verdict paths, including
   viewer-counted-but-not-self-recommended, unknown-activity handling, and
   the TWG-changes-backup comparison.
-- Test suite: **36/36 passing**; strict TypeScript typecheck clean.
+- Test suite: **62/62 passing** (49 `it()` + 13 `it.each` cases, re-run
+  22 Dec 2026); strict TypeScript typecheck clean.
 
-**Known limitation, stated plainly:** the live check currently evaluates one
-issue at a time and always reports completeness as `incomplete`, so the live
-verdict is **UNKNOWN** until service-wide evidence collection is complete.
-The COVERED / SINGLE_POINT / AT_RISK outcomes above are proven on synthetic
-fixtures through the same verdict engine, not yet on live service data. The
-panel shows this state honestly rather than dressing it up.
+**Known limitation, stated plainly:** related-issue evidence collection
+(component/label/project) is built and completeness can be `complete` when
+no incompleteness reasons remain, but on the verified demo issue the live
+check reported **UNKNOWN / incomplete** (0 related issues found), so no live
+COVERED / SINGLE_POINT / AT_RISK verdict is claimed yet. Those outcomes are
+proven on synthetic fixtures through the same verdict engine, not yet on
+live service data. The panel shows this state honestly rather than dressing
+it up.
 
 ## Permissions and privacy
 
-Manifest scopes (read-only; no write scopes, no external egress, no Forge
-LLM, no API keys):
+Manifest scopes (read scopes plus `storage:app`; no Jira/Confluence write
+scopes, no external egress, no Forge LLM, no API keys):
 
 - `read:jira-work`, `read:jira-user`, `storage:app`
 - `read:graph:issue:jira`, `read:graph:issue-comment:jira`,
@@ -125,18 +130,20 @@ no personal attributes.
 
 ## Try it (judges)
 
-Installation link: **[PASTE FORGE INSTALLATION LINK BEFORE FILING]**
+Installation link: **judges-only — provided in the Devpost submission's
+judge installation-link field** (omitted from this public repo).
 
-Full step-by-step setup (under 5 minutes) is in `JUDGE-SETUP.md` in the
-submission pack. In short: open the installation link as a site/org admin,
+Judge setup details are in the Devpost submission. In short: open the
+installation link as a site/org admin,
 grant the requested scopes, open any Jira issue, and open the HandoverCheck
 panel; then enable the HandoverCheck agent under Browse Agents and ask it
 about the same issue in Rovo.
 
 ## Roadmap (not claimed as built)
 
-- Service-wide evidence collection (component/label-scoped, bounded request
-  budget) so live verdicts can reach COVERED / SINGLE_POINT / AT_RISK.
+- A live project with enough related-issue evidence to reach COVERED /
+  SINGLE_POINT / AT_RISK on real data (related-issue collection by
+  component/label/project is already built).
 - Admin-confirmed handover records as a citable departure signal in the UI.
 - Confluence contributor evidence, if the graph query proves cheap enough.
 
